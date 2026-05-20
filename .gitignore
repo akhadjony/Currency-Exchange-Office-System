@@ -1,0 +1,77 @@
+# =========================================================================
+# .NET build outputs
+# =========================================================================
+bin/
+obj/
+out/
+artifacts/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.binlog
+*.tlog
+*.cache
+*.pdb
+*.dll.config
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+[Pp]ublish[Pp]rofiles/
+*.publish.xml
+
+# =========================================================================
+# IDE / editor settings
+# =========================================================================
+.vs/
+.idea/
+.vscode/
+.aiassistant/
+.kluster/
+*.swp
+*~
+
+# =========================================================================
+# NuGet
+# =========================================================================
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+.nuget/packages/
+.paket/
+paket-files/
+
+# =========================================================================
+# OS clutter
+# =========================================================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# =========================================================================
+# Project-local databases / logs / secrets
+# =========================================================================
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-journal
+*.log
+logs/
+
+# Local secret overrides (never commit). The base appsettings.Development.json
+# IS checked in - it just toggles HTTP on for the lab demo.
+appsettings.Local.json
+secrets.json
+*.user.config
+
+# =========================================================================
+# Source PDFs / extracted text scratch files
+# =========================================================================
+webservices.txt
+webservices en.pdf
