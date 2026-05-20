@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CurrencyExchange.DesktopClient.ViewModels"
+             x:Class="CurrencyExchange.DesktopClient.Views.RegisterView"
+             x:DataType="vm:RegisterViewModel">
+
+    <Border Background="#FF15202F" CornerRadius="10" Padding="32" MaxWidth="420" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Create an account" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Text="Register to start trading currencies." Foreground="#FF9BA8BD" />
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Username" />
+                <TextBox Text="{Binding Username, Mode=TwoWay}" Watermark="At least 3 characters" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock Text="Email" />
+                <TextBox Text="{Binding Email, Mode=TwoWay}" Watermark="name@example.com" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock Text="Password" />
+                <TextBox Text="{Binding Password, Mode=TwoWay}" PasswordChar="•" Watermark="At least 6 characters" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock Text="Confirm password" />
+                <TextBox Text="{Binding PasswordConfirm, Mode=TwoWay}" PasswordChar="•" />
+            </StackPanel>
+
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Register" Command="{Binding RegisterCommand}" IsEnabled="{Binding !IsBusy}" />
+                <Button Content="Back to sign in" Command="{Binding GoToLoginCommand}" />
+            </StackPanel>
+
+            <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Height="3" />
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CurrencyExchange.DesktopClient.ViewModels"
+             x:Class="CurrencyExchange.DesktopClient.Views.TradeView"
+             x:DataType="vm:TradeViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <StackPanel Grid.Row="0" Margin="0,0,0,12" Spacing="6">
+            <TextBlock Text="Buy / Sell currencies" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Text="Trades convert between PLN and the selected currency using NBP mid rate with a small spread." Foreground="#FF9BA8BD" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#FF15202F" CornerRadius="10" Padding="16">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Currency code" />
+                        <TextBox Text="{Binding CurrencyCode, Mode=TwoWay}" Width="120" />
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Amount (FX units)" />
+                        <TextBox Text="{Binding Amount, Mode=TwoWay}" Width="160" Watermark="e.g. 100" />
+                    </StackPanel>
+                    <StackPanel Spacing="4" VerticalAlignment="Bottom">
+                        <TextBlock Text="Current rate (mid)" Foreground="#FF9BA8BD" />
+                        <TextBlock>
+                            <Run Text="{Binding CurrentRate, StringFormat=N4}" FontWeight="SemiBold" FontSize="18" />
+                            <Run Text=" PLN" />
+                        </TextBlock>
+                        <TextBlock Text="{Binding RateEffectiveDate, StringFormat='Effective {0}'}" Foreground="#FF7C8AA1" FontSize="11" />
+                    </StackPanel>
+                    <Button VerticalAlignment="Bottom" Content="Refresh rate" Command="{Binding LookupRateCommand}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Buy" Background="{StaticResource SuccessBrush}" Foreground="White" Command="{Binding BuyCommand}" IsEnabled="{Binding !IsBusy}" />
+                    <Button Content="Sell" Background="{StaticResource ErrorBrush}" Foreground="White" Command="{Binding SellCommand}" IsEnabled="{Binding !IsBusy}" />
+                </StackPanel>
+
+                <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource SuccessBrush}" IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorBrush}" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="2" Text="Balances" Margin="0,16,0,8" FontSize="16" FontWeight="SemiBold" />
+
+        <Border Grid.Row="3" Background="#FF15202F" CornerRadius="10" Padding="16">
+            <DataGrid ItemsSource="{Binding Balances}" AutoGenerateColumns="False" IsReadOnly="True" Background="Transparent" GridLinesVisibility="Horizontal">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Currency" Binding="{Binding CurrencyCode}" Width="120" />
+                    <DataGridTextColumn Header="Amount" Binding="{Binding Amount, StringFormat=N2}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,77 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CurrencyExchange.DesktopClient.ViewModels"
+        xmlns:views="using:CurrencyExchange.DesktopClient.Views"
+        x:Class="CurrencyExchange.DesktopClient.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Currency Exchange Office"
+        Width="1100" Height="720"
+        MinWidth="900" MinHeight="600">
+
+    <Window.Resources>
+        <DataTemplate x:Key="LoginVMTemplate" DataType="vm:LoginViewModel"><views:LoginView /></DataTemplate>
+        <DataTemplate x:Key="RegisterVMTemplate" DataType="vm:RegisterViewModel"><views:RegisterView /></DataTemplate>
+        <DataTemplate x:Key="DashboardVMTemplate" DataType="vm:DashboardViewModel"><views:DashboardView /></DataTemplate>
+        <DataTemplate x:Key="RatesVMTemplate" DataType="vm:RatesViewModel"><views:RatesView /></DataTemplate>
+        <DataTemplate x:Key="HistoryRatesVMTemplate" DataType="vm:HistoryRatesViewModel"><views:HistoryRatesView /></DataTemplate>
+        <DataTemplate x:Key="TradeVMTemplate" DataType="vm:TradeViewModel"><views:TradeView /></DataTemplate>
+        <DataTemplate x:Key="TransactionHistoryVMTemplate" DataType="vm:TransactionHistoryViewModel"><views:TransactionHistoryView /></DataTemplate>
+        <DataTemplate x:Key="HelloVMTemplate" DataType="vm:HelloViewModel"><views:HelloView /></DataTemplate>
+    </Window.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Top bar -->
+        <Border Grid.Row="0" Background="#FF1B2330" Padding="16,10">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="14">
+                    <TextBlock Text="💱 Currency Exchange Office" FontSize="18" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                    <Border Padding="6,2" Background="#22FFFFFF" CornerRadius="4" VerticalAlignment="Center">
+                        <TextBlock Foreground="#FFB8C4D8" FontSize="12" Text="{Binding ServiceEndpointDisplay}" />
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsAuthenticated}">
+                    <TextBlock Text="{Binding ActiveUserDisplay, StringFormat='Signed in as {0}'}" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <Button Content="Sign out" Command="{Binding SignOutCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Body -->
+        <Grid Grid.Row="1" ColumnDefinitions="220,*">
+            <!-- Side nav -->
+            <Border Grid.Column="0" Background="#FF111722" Padding="12">
+                <StackPanel Spacing="6">
+                    <Button Content="Dashboard" HorizontalAlignment="Stretch" Command="{Binding GoToDashboardCommand}" IsVisible="{Binding IsAuthenticated}" />
+                    <Button Content="Current Rates" HorizontalAlignment="Stretch" Command="{Binding GoToRatesCommand}" />
+                    <Button Content="Historical Rates" HorizontalAlignment="Stretch" Command="{Binding GoToHistoryCommand}" />
+                    <Button Content="Buy / Sell" HorizontalAlignment="Stretch" Command="{Binding GoToTradeCommand}" IsVisible="{Binding IsAuthenticated}" />
+                    <Button Content="Transactions" HorizontalAlignment="Stretch" Command="{Binding GoToTransactionsCommand}" IsVisible="{Binding IsAuthenticated}" />
+                    <Separator Margin="0,8" />
+                    <Button Content="Hello (Lab 1)" HorizontalAlignment="Stretch" Command="{Binding GoToHelloCommand}" />
+                    <Button Content="Sign in / Register" HorizontalAlignment="Stretch" Command="{Binding GoToLoginCommand}" IsVisible="{Binding !IsAuthenticated}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Active page host -->
+            <Border Grid.Column="1" Padding="20" Background="#FF0E141C">
+                <ContentControl Content="{Binding CurrentPage}">
+                    <ContentControl.DataTemplates>
+                        <DataTemplate DataType="vm:LoginViewModel"><views:LoginView /></DataTemplate>
+                        <DataTemplate DataType="vm:RegisterViewModel"><views:RegisterView /></DataTemplate>
+                        <DataTemplate DataType="vm:DashboardViewModel"><views:DashboardView /></DataTemplate>
+                        <DataTemplate DataType="vm:RatesViewModel"><views:RatesView /></DataTemplate>
+                        <DataTemplate DataType="vm:HistoryRatesViewModel"><views:HistoryRatesView /></DataTemplate>
+                        <DataTemplate DataType="vm:TradeViewModel"><views:TradeView /></DataTemplate>
+                        <DataTemplate DataType="vm:TransactionHistoryViewModel"><views:TransactionHistoryView /></DataTemplate>
+                        <DataTemplate DataType="vm:HelloViewModel"><views:HelloView /></DataTemplate>
+                    </ContentControl.DataTemplates>
+                </ContentControl>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#FF111722" Padding="16,6">
+            <TextBlock Text="Network Application Development - WCF + NBP API + SQLite" FontSize="11" Foreground="#FF7C8AA1" />
+        </Border>
+    </Grid>
+</Window>
