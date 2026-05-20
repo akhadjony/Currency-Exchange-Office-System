@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CurrencyExchange.DesktopClient.ViewModels"
+             x:Class="CurrencyExchange.DesktopClient.Views.HelloView"
+             x:DataType="vm:HelloViewModel">
+
+    <Border Background="#FF15202F" CornerRadius="10" Padding="32" MaxWidth="520" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Lab 1 - Hello WCF" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Text="Verifies that the GUI client communicates correctly with the WCF service." Foreground="#FF9BA8BD" TextWrapping="Wrap" />
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Your name" />
+                <TextBox Text="{Binding Name, Mode=TwoWay}" />
+            </StackPanel>
+
+            <Button Content="Call SayHello" Command="{Binding GreetCommand}" IsEnabled="{Binding !IsBusy}" />
+
+            <Border Background="#FF101926" CornerRadius="6" Padding="10" IsVisible="{Binding Greeting, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="{Binding Greeting}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding ServerTime, StringFormat='Server time (UTC): {0}'}" Foreground="#FF9BA8BD" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorBrush}" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+    </Border>
+</UserControl>
